@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="canonical" href="https://flooderio.github.io/ITMO_ICT_WebDevelopment_2026-2027/lab2/">
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>ЛР2 - Web-программирование</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Web-программирование</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Отчёты</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../practices/" class="nav-link">Практики 2.1–2.3 и 3.1–3.2</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../practices/api/" class="nav-link">API практик</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../lab1/" class="nav-link">ЛР1</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">ЛР2</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../lab3/" class="nav-link">ЛР3</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../lab4/" class="nav-link">ЛР4</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../lab1/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../lab3/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#2" class="nav-link">ЛР2. Сайт бронирования аудиторий</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#_1" class="nav-link">Функционал</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#_2" class="nav-link">Модель данных</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#_3" class="nav-link">Результаты</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="2">ЛР2. Сайт бронирования аудиторий</h1>
+<p>Цель работы — реализовать сайт бронирования учебных аудиторий. Использованы Django, PostgreSQL и Jinja2. «Бронирование учебных аудиторий» предложено как индивидуальный вариант. Каталог заполнен учебными данными. <a href="https://rendex85.github.io/ITMO_ICT_WebDevelopment_Docs/lab2/assignment/">Задание ЛР2</a></p>
+<h2 id="_1">Функционал</h2>
+<table>
+<thead>
+<tr>
+<th>Интерфейс</th>
+<th>Маршрут</th>
+<th>Действия</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Каталог</td>
+<td><code>/</code></td>
+<td>Поиск по номеру, названию и описанию. Фильтры по корпусу, оснащению и вместимости. Пять строк на страницу с сохранением параметров.</td>
+</tr>
+<tr>
+<td>Карточка аудитории</td>
+<td><code>/rooms/&lt;id&gt;/</code></td>
+<td>Адрес, вместимость, оснащение, переход к бронированию.</td>
+</tr>
+<tr>
+<td>Учётная запись</td>
+<td><code>/accounts/register/</code>, <code>/accounts/login/</code>, <code>/accounts/logout/</code></td>
+<td>Регистрация, вход с паролем, завершение сессии через POST.</td>
+</tr>
+<tr>
+<td>Мои бронирования</td>
+<td><code>/bookings/</code></td>
+<td>Просмотр своих заявок, создание, изменение и удаление. У заявки хранятся аудитория, дата, час и цель бронирования.</td>
+</tr>
+<tr>
+<td>Очередь бронирований</td>
+<td><code>/moderation/</code></td>
+<td>Сотрудник видит заявителя и статус заявки. Может подтвердить или отклонить ожидающую заявку.</td>
+</tr>
+<tr>
+<td>Django Admin</td>
+<td><code>/admin/</code></td>
+<td>Управление справочниками по разрешениям Django и решения по ожидающим заявкам.</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Каталог Jinja2 на компьютере" src="assets/jinja-desktop.png" /></p>
+<p>Административные ссылки появляются у <code>is_staff</code>. Сервер отдельно проверяет роль для каждого административного маршрута. Чужие объекты в пользовательских формах недоступны. Действия с изменением состояния защищены CSRF.</p>
+<h2 id="_2">Модель данных</h2>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Поля и связи</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Building</code></td>
+<td>Уникальное название и адрес. Связь 1:N с аудиториями.</td>
+</tr>
+<tr>
+<td><code>Room</code></td>
+<td>Корпус, номер, название, вместимость, описание. Пара корпус и номер уникальна.</td>
+</tr>
+<tr>
+<td><code>Feature</code></td>
+<td>Уникальное название оснащения. Связь M:N с аудиториями.</td>
+</tr>
+<tr>
+<td><code>User</code></td>
+<td>Стандартная модель Django, связана 1:N с бронированиями через <code>owner</code>.</td>
+</tr>
+<tr>
+<td><code>Booking</code></td>
+<td>Аудитория, заявитель, день, час, цель, статус, время создания.</td>
+</tr>
+</tbody>
+</table>
+<p>Запросы из каталога реализованы в <code>rooms/queries.py</code>, представления в <code>rooms/views.py</code>, формы в <code>rooms/forms.py</code>, ограничения и связи в <code>rooms/models.py</code>. Django model хранит состояние, view подготавливает данные и запускает действия, Jinja2-шаблон отображает результат. В рендере включено экранирование.</p>
+<p>Длительность слота один час, начала с 08:00 до 19:00 по Москве. Время резервируется, пока заявка ожидает рассмотрения или подтверждена. Отклонённая заявка сохраняется в списке и освобождает время. Изменение пользовательской заявки возвращает её на рассмотрение. Предыдущие дни запрещены для создания и изменения. Уникальность активного слота проверяет PostgreSQL, так что две одновременные заявки на одно время не становятся активными.</p>
+<h2 id="_3">Результаты</h2>
+<p>Проверены фильтрация по оснащению и переход между страницами каталога. Зарегистрированный пользователь создаёт заявку, а попытка повторно занять тот же активный слот отклоняется. Сотрудник обрабатывает заявки в отдельной очереди. Пользователь видит изменения в списке своих бронирований.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

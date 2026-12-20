@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="canonical" href="https://flooderio.github.io/ITMO_ICT_WebDevelopment_2026-2027/lab4/">
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>ЛР4 - Web-программирование</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Web-программирование</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Отчёты</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../practices/" class="nav-link">Практики 2.1–2.3 и 3.1–3.2</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../practices/api/" class="nav-link">API практик</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../lab1/" class="nav-link">ЛР1</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../lab2/" class="nav-link">ЛР2</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../lab3/" class="nav-link">ЛР3</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">ЛР4</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../lab3/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" class="nav-link disabled">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#4-vue-" class="nav-link">ЛР4. Vue-клиент бронирования аудиторий</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#_1" class="nav-link">Интерфейсы</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4143" class="nav-link">Практики 4.1–4.3</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#_2" class="nav-link">Результаты</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="4-vue-">ЛР4. Vue-клиент бронирования аудиторий</h1>
+<p>Цель работы — реализовать клиент для сервиса бронирования аудиторий. Интерфейс на Vue 3 и Vuetify загружает данные из API ЛР3. <a href="https://rendex85.github.io/ITMO_ICT_WebDevelopment_Docs/lab4/assignment/">Задание ЛР4</a></p>
+<h2 id="_1">Интерфейсы</h2>
+<table>
+<thead>
+<tr>
+<th>Экран</th>
+<th>Возможности</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Каталог</td>
+<td>Фильтры по корпусу, оснащению и вместимости, поиск, переходы по страницам и раскрытие карточки.</td>
+</tr>
+<tr>
+<td>Вход и регистрация</td>
+<td>Вход, регистрация с повтором пароля, переход к выбранной аудитории после входа.</td>
+</tr>
+<tr>
+<td>Мои заявки</td>
+<td>Просмотр собственных заявок, создание, изменение, удаление с подтверждением.</td>
+</tr>
+<tr>
+<td>Аккаунт</td>
+<td>Имя, фамилия, электронная почта, изменение имени для входа и пароля, завершение сессии.</td>
+</tr>
+<tr>
+<td>Модерация</td>
+<td>Для сотрудника. Очередь, решение по заявкам и четыре отчёта с фильтром по периоду.</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Каталог Vue на компьютере" src="assets/vue-desktop.png" /></p>
+<p><img alt="Каталог Vue на мобильной ширине" src="assets/vue-mobile.png" /></p>
+<p>Состояния загрузки, пустые списки и ошибки API отображаются в соответствующих разделах. Токен хранится в памяти Vue-клиента, профиль загружается через <code>/api/auth/users/me/</code>. Сервер отзывает токен при выходе и изменении пароля. При выходе поздний ответ от предыдущего профиля игнорируется. Смена экрана во время входа отменяет применение результата в устаревшем компоненте.</p>
+<h2 id="4143">Практики 4.1–4.3</h2>
+<table>
+<thead>
+<tr>
+<th>Практика</th>
+<th>Реализация и проверка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1. Базовые конструкции JavaScript</td>
+<td><code>booking-display.js</code>: функции, массивы, <code>filter</code>, <code>map</code>, строки, форматирование даты и времени. <code>npm run practice</code> проверяет границы рабочего дня и смену московской даты.</td>
+</tr>
+<tr>
+<td>4.2. Работа с Vue.js</td>
+<td>Каталог и заявки демонстрируют <code>ref</code>, <code>reactive</code>, <code>v-model</code>, <code>v-for</code>, загрузку данных, события компонентов и состояния интерфейса. Отчёты используют <code>computed</code>.</td>
+</tr>
+<tr>
+<td>4.3. CORS</td>
+<td><code>django-cors-headers</code> в ЛР3 разрешает два локальных origin Vue и применяется к <code>/api/</code>. Проверены разрешённый preflight, отсутствие разрешения у чужого origin и прямой запрос из браузера с токеном.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/rendex85/ITMO_ICT_WebDevelopment_Docs/blob/fb91ff2584b07a0d80abe0ef2a8bc4869100ec90/docs/lab4/practice1.md">Практика 4.1</a> · <a href="https://github.com/rendex85/ITMO_ICT_WebDevelopment_Docs/blob/fb91ff2584b07a0d80abe0ef2a8bc4869100ec90/docs/lab4/practice2.md">Практика 4.2</a> · <a href="https://github.com/rendex85/ITMO_ICT_WebDevelopment_Docs/blob/fb91ff2584b07a0d80abe0ef2a8bc4869100ec90/docs/lab4/practice3.md">Практика 4.3</a></p>
+<h2 id="_2">Результаты</h2>
+<p>Проверен поиск аудитории и переход к заявке. После регистрации в форме выбрана ранее открытая аудитория. Пользователь создаёт и редактирует заявку, сотрудник подтверждает её, статус обновляется в списке пользователя. Дополнительно проверены отчёты, изменение учётных данных и повторный вход. Сценарий выполнен на десктопе и при ширине экрана 390 px.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

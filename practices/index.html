@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="canonical" href="https://flooderio.github.io/ITMO_ICT_WebDevelopment_2026-2027/practices/">
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Практики 2.1–2.3 и 3.1–3.2 - Web-программирование</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Web-программирование</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Отчёты</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Практики 2.1–2.3 и 3.1–3.2</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="api/" class="nav-link">API практик</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../lab1/" class="nav-link">ЛР1</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../lab2/" class="nav-link">ЛР2</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../lab3/" class="nav-link">ЛР3</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../lab4/" class="nav-link">ЛР4</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href=".." class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="api/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#django-django-rest-framework" class="nav-link">Практики Django и Django REST Framework</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#21-admin" class="nav-link">2.1. Модели, миграции, Admin и карточка владельца</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#22-fbv-cbv" class="nav-link">2.2. Связь многие-ко-многим, FBV и CBV</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#23-django" class="nav-link">2.3. Владелец как пользователь Django</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#31-orm" class="nav-link">3.1. Запросы ORM</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#32-drf" class="nav-link">3.2. DRF и сериализация</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#_1" class="nav-link">Результаты</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="django-django-rest-framework">Практики Django и Django REST Framework</h1>
+<p>Цель работы — описать связи в ORM, показать два способа построения представлений и предоставить REST API с вложенными сериализаторами. Проект проверен на Python 3.12.10, Django 5.2.19, DRF 3.18.2 и SQLite 3.49.1. Контрольные данные синтетические.</p>
+<h2 id="21-admin">2.1. Модели, миграции, Admin и карточка владельца</h2>
+<p>В приложении <code>project_first_app</code> четыре сущности: владелец <code>Owner</code>, машина <code>Car</code>, запись о владении <code>Ownership</code> и водительское удостоверение <code>DriverLicense</code>. Поля и связи следуют рисунку 2 из методички. Для владения указаны начало и необязательное окончание, у удостоверения — номер, категория и дата выдачи. В текущей схеме для записи о владении обязательны ссылки на обе сущности. Даты выражены через <code>DateField</code>, поскольку в сценариях достаточно точности до дня.</p>
+<p>В первоначальной миграции создаётся пользовательская модель, связи и ограничения дат. Для <code>Ownership</code> модельная валидация обнаруживает пересечения, а база проверяет порядок дат и уникальность начала периода по автомобилю. Граница окончания исключается из периода, поэтому передача в день окончания допускается. Записи без даты окончания считаются открытыми.</p>
+<p>Все четыре модели доступны в Admin. Проверка проходит через форму входа и POST-формы Admin. Она создаёт двух владельцев, четыре автомобиля и по три владения на каждого. Периоды первого владельца относятся к 2021 году, второго — к 2022. Маршрут <code>/owners/&lt;id&gt;/</code> подключён через <code>include()</code> и открывает <code>owner.html</code>. Несуществующий ID возвращает HTTP 404.</p>
+<p><a href="https://github.com/rendex85/ITMO_ICT_WebDevelopment_Docs/blob/fb91ff2584b07a0d80abe0ef2a8bc4869100ec90/docs/lab2/practice1.md">Практика 2.1 и диаграмма</a></p>
+<h2 id="22-fbv-cbv">2.2. Связь многие-ко-многим, FBV и CBV</h2>
+<p><code>Owner.cars</code> ссылается на <code>Car</code> через модель <code>Ownership</code>. Один автомобиль может иметь несколько владельцев в разные периоды. Владелец может одновременно владеть несколькими автомобилями.</p>
+<p>Список и создание владельцев реализованы функциями. Список и карточка машин используют <code>ListView</code> и <code>DetailView</code>. Создание, правка и удаление используют <code>CreateView</code>, <code>UpdateView</code> и <code>DeleteView</code>. Формы владельца и машины выделены в <code>forms.py</code>. Функциональная проверка начинает с трёх владельцев и трёх машин, затем создаёт ещё по три через формы и проверяет изменение и удаление машины.</p>
+<p><a href="https://github.com/rendex85/ITMO_ICT_WebDevelopment_Docs/blob/fb91ff2584b07a0d80abe0ef2a8bc4869100ec90/docs/lab2/practice2.md">Практика 2.2</a></p>
+<h2 id="23-django">2.3. Владелец как пользователь Django</h2>
+<p><code>Owner</code> расширяет <code>AbstractUser</code>. <code>AUTH_USER_MODEL</code> задан до первой миграции. Форма создания и Admin поддерживают номер паспорта, адрес и национальность. Список и карточка владельцев доступны сотруднику. Карточка показывает имя, дату рождения и владения. Паспорт, адрес и национальность хранятся в профиле Admin. Создание владельца использует <code>UserCreationForm</code> для проверки и хеширования пароля.</p>
+<p><a href="https://github.com/rendex85/ITMO_ICT_WebDevelopment_Docs/blob/fb91ff2584b07a0d80abe0ef2a8bc4869100ec90/docs/lab2/practice3.md">Практика 2.3</a></p>
+<h2 id="31-orm">3.1. Запросы ORM</h2>
+<p>Команда <code>manage.py practice31</code> создаёт учебные строки один раз и повторно выполняет запросы над тем же набором. Владельцы получают по одному удостоверению и по 1–3 машины. Результаты первого прогона приведены ниже.</p>
+<table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>Получено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Фильтр марки Toyota</td>
+<td>Corolla, Yaris</td>
+</tr>
+<tr>
+<td>Фильтр имени Олег</td>
+<td><code>orm-owner-1</code>, <code>orm-owner-5</code></td>
+</tr>
+<tr>
+<td>Поиск удостоверения по ID владельца</td>
+<td><code>ORM-DL-1</code></td>
+</tr>
+<tr>
+<td>Владельцы красных машин</td>
+<td>Номера 1, 2, 4, 6</td>
+</tr>
+<tr>
+<td>Начало владения в 2010</td>
+<td><code>orm-owner-1</code></td>
+</tr>
+<tr>
+<td>Минимум даты выдачи</td>
+<td>15.01.2010</td>
+</tr>
+<tr>
+<td>Максимум даты окончания периода для Yaris</td>
+<td>30.11.2015</td>
+</tr>
+<tr>
+<td>Количество машин по владельцам</td>
+<td>2, 1, 2, 3, 1, 2, 1</td>
+</tr>
+<tr>
+<td>Количество машин по маркам</td>
+<td>Honda 2, Kia 1, Skoda 1, Toyota 2</td>
+</tr>
+<tr>
+<td>Порядок по выдаче удостоверения</td>
+<td>Семь владельцев по возрастанию дат с 2010 по 2016</td>
+</tr>
+</tbody>
+</table>
+<p><code>aggregate()</code> возвращает один итог по выборке. <code>annotate()</code> добавляет вычисленный столбец каждой строке или группе, а <code>distinct()</code> убирает повторы владельца после соединения.</p>
+<p><a href="https://github.com/rendex85/ITMO_ICT_WebDevelopment_Docs/blob/fb91ff2584b07a0d80abe0ef2a8bc4869100ec90/docs/lab3/practice1.md">Практика 3.1</a></p>
+<h2 id="32-drf">3.2. DRF и сериализация</h2>
+<p>Модели <code>Warrior</code>, <code>Profession</code>, <code>Skill</code> и <code>SkillOfWarrior</code> находятся в <code>warriors_app</code>. Навык персонажа хранит уровень освоения в промежуточной таблице. Список и создание навыков реализованы через <code>APIView</code>. Списки персонажей, карточка, редактирование и удаление используют generic views. Вложенные ответы загружают профессии через <code>select_related()</code>, навыки через <code>prefetch_related()</code>. Поля и маршруты приведены в <a href="api/">документации API</a>.</p>
+<p><a href="https://github.com/rendex85/ITMO_ICT_WebDevelopment_Docs/blob/fb91ff2584b07a0d80abe0ef2a8bc4869100ec90/docs/lab3/practice2.md">Практика 3.2</a></p>
+<h2 id="_1">Результаты</h2>
+<p>Миграции создают реестр автовладельцев и модели API. В проверках через формы создавались владельцы и автомобили, через API создавались навыки и изменялись данные персонажа. Запросы практики 3.1 воспроизводят результаты таблицы на учебном наборе данных.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
